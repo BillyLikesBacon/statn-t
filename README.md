@@ -25,88 +25,16 @@ Ubisoft Connect folder is in another place, edit `replay-service.json` in
 
 Silent install: `R6DamageOverlaySetup.exe /S`.
 
-## Project layout
-
-- `frontend/` - static HTML/CSS/JS report UI and local font/operator assets.
-- `src-tauri/` - standalone Tauri 2 tray app (`statsnt-overlay.exe`) that hosts
-  the frontend in WebView2 and runs the replay service.
-- `r6-rust-overlay/` - Rust replay processor library and CLI. It calls
-  `recexport.exe` and builds per-player and per-round damage data.
-- `gamebar-widget/` - Xbox Game Bar widget (C#/UWP) and the single-file
-  installer.
-
-The standalone app, the Game Bar widget, and the bundled watcher use the same
-processor crate. Data is stored in `%APPDATA%\statsnt.damage-report\` and the
-SQLite cache is `%APPDATA%\.statsnt-data\`.
-
-## Build from source
-
-Requirements:
-
-- Windows 10/11 x64 with the WebView2 Runtime
-- Rust (MSVC toolchain) and the Microsoft C++ Build Tools
-- Visual Studio 2022 Build Tools with the Universal Windows Platform workload
-  and a Windows 10/11 SDK (for the widget)
-- A code-signing certificate in `Cert:\CurrentUser\My` for MSIX signing
-
-Build the standalone watcher first (the widget packages its release EXE):
-
-```powershell
-cargo build --release --manifest-path .\src-tauri\Cargo.toml
-```
-
-Run the standalone app:
-
-```powershell
-.\src-tauri\target\release\statsnt-overlay.exe
-```
-
-Run the Rust tests:
-
-```powershell
-cargo test --manifest-path .\src-tauri\Cargo.toml --lib
-```
-
-Build the widget (bump `Version` in `Package.appxmanifest` for each package
-change):
-
-```powershell
-& "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\amd64\MSBuild.exe" `
-  .\gamebar-widget\R6DamageWidget\R6DamageWidget.csproj /p:Configuration=Debug /p:Platform=x64
-```
-
-Bump `Version` in `Package.appxmanifest` and pass the same version to the
-installer script. Windows rejects an update with an unchanged version.
-
-Build the installer (re-signs the MSIX, exports the public certificate, and
-compiles the setup EXE):
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\gamebar-widget\installer\build-installer.ps1 -Version 1.0.0.14
-```
-
-The setup EXE is written to `gamebar-widget\installer\dist\R6DamageOverlaySetup.exe`.
-It is ignored by git. Attach it to a GitHub Release; do not commit it.
-
-`build-installer.ps1` uses the certificate thumbprint
-`692FAAA07D4BA9442AC3215002B87348181250E8`. To sign with a different
-certificate, pass `-CertThumbprint <thumbprint>`. The private key is not part
-of this repository. Do not commit a `.pfx` or private key.
-
-The installer source is `gamebar-widget/installer/Installer.cs`. It embeds the
-signed MSIX and the public signing certificate, trusts the certificate, stops
-old overlay processes, and installs the package with `Add-AppxPackage`.
-
 ## Third-party and legal notes
 
 - `recexport.exe` (from the `r6-rec-reverse` project) is a third-party replay
-  exporter. It is included so the tool works without extra downloads. It is
-  licensed under the MIT License, Copyright (c) 2026 SorrowXXX and
-  contributors. The full text is in
-  `r6-rust-overlay/LICENSE-recexport.txt`. Keep that file with any copy of
-  `recexport.exe`.
-- `frontend/siege/` contains game asset files and an asset map. Rainbow Six
-  Siege names, icons, and images belong to Ubisoft. This project is not
-  affiliated with or endorsed by Ubisoft.
-- This repository has no license file yet. Add one before publishing if you
-  want to grant others a license to reuse the code.
+  exporter. It is licensed under the MIT License, Copyright (c) 2026 SorrowXXX
+  and contributors. The full text is in
+  `r6-rust-overlay/LICENSE-recexport.txt`.
+- `frontend/siege/` contains game asset files. Rainbow Six Siege names, icons,
+  and images belong to Ubisoft. This project is not affiliated with or endorsed
+  by Ubisoft. These assets are not covered by this project's license.
+
+## License
+
+The project code is licensed under GPL-3.0. See `LICENSE`.
