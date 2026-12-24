@@ -116,6 +116,9 @@ old overlay processes, and installs the package with `Add-AppxPackage`.
   and contributors. The full text is in
   `r6-rust-overlay/LICENSE-recexport.txt`. Keep that file with any copy of
   `recexport.exe`.
+- Operator icons come from r6operators (https://github.com/marcopixel/r6operators),
+MIT License, Copyright (c) Marco Vockner. The license text is in
+  `frontend/siege/operators/LICENSE-r6operators.txt`.
 - `frontend/siege/` contains game asset files. Rainbow Six Siege names, icons,
   and images belong to Ubisoft. This project is not affiliated with or endorsed
   by Ubisoft. These assets are not covered by this project's license.
