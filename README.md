@@ -8,7 +8,7 @@ round-by-round damage report inside Game Bar.
 
 ## Install (Windows)
 
-1. Download `R6DamageOverlaySetup.exe` from the **Releases** page on GitHub.
+1. Download `Statsnt_win64_installer_v1.0.0.exe` from the **Releases** page on GitHub.
 2. Run it as administrator. Windows may show a SmartScreen warning because the
    setup EXE is not code-signed. Choose **More info > Run anyway**.
 3. Open Xbox Game Bar with **Win+G**, then pick **R6 Damage Overlay** from the
@@ -23,7 +23,7 @@ Replays are read from the standard Siege replay folder. If your replay or
 Ubisoft Connect folder is in another place, edit `replay-service.json` in
 `%APPDATA%\statsnt.damage-report\`.
 
-Silent install: `R6DamageOverlaySetup.exe /S`.
+Silent install: `Statsnt_win64_installer_v1.0.0.exe /S`.
 
 ## Project layout
 
@@ -67,9 +67,11 @@ Run the Rust tests:
 cargo test --manifest-path .\src-tauri\Cargo.toml --lib
 ```
 
-Build the widget:
+Restore packages, then build the widget:
 
 ```powershell
+& "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\amd64\MSBuild.exe" `
+  .\gamebar-widget\R6DamageWidget\R6DamageWidget.csproj /t:Restore /p:Configuration=Debug /p:Platform=x64
 & "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\amd64\MSBuild.exe" `
   .\gamebar-widget\R6DamageWidget\R6DamageWidget.csproj /p:Configuration=Debug /p:Platform=x64
 ```
@@ -91,11 +93,12 @@ compiles the setup EXE):
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\gamebar-widget\installer\build-installer.ps1 `
-  -Version 1.0.0.14 -CertThumbprint <your-cert-thumbprint>
+  -Version 1.0.0.15 -Release v1.0.0 -CertThumbprint <your-cert-thumbprint>
 ```
 
 The setup EXE is written to
-`gamebar-widget\installer\dist\R6DamageOverlaySetup.exe`. It is ignored by git.
+`gamebar-widget\installer\dist\Statsnt_win64_installer_v1.0.0.exe`. It is
+ignored by git.
 
 The installer source is `gamebar-widget/installer/Installer.cs`. It embeds the
 signed MSIX and the public signing certificate, trusts the certificate, stops

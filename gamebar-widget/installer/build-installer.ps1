@@ -1,5 +1,6 @@
 param(
-    [string]$Version = '1.0.0.14',
+    [string]$Version = '1.0.0.15',
+    [string]$Release = 'v1.0.0',
     [string]$CertThumbprint = '692FAAA07D4BA9442AC3215002B87348181250E8'
 )
 
@@ -39,7 +40,7 @@ if (-not (Test-Path $csc)) {
 }
 $dist = Join-Path $PSScriptRoot 'dist'
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
-$out = Join-Path $dist 'R6DamageOverlaySetup.exe'
+$out = Join-Path $dist "Statsnt_win64_installer_$Release.exe"
 & $csc /nologo /target:winexe /platform:anycpu `
     "/win32manifest:$(Join-Path $PSScriptRoot 'app.manifest')" `
     "/resource:$signedMsix,R6DamageWidget.msix" `

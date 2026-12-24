@@ -4,7 +4,7 @@ The Game Bar widget for the Stats'nt damage report overlay.
 
 ## Use the installer
 
-Download `R6DamageOverlaySetup.exe` from the **Releases** page on GitHub. Run
+Download `Statsnt_win64_installer_v1.0.0.exe` from the **Releases** page on GitHub. Run
 it as administrator. The installer adds the package certificate to the local
 machine trust stores, installs the MSIX package, and stops old overlay
 processes. Use `/S` for a silent install.
@@ -16,10 +16,11 @@ Open Xbox Game Bar with **Win+G**, open the widget menu, then pick
 
 1. Build the standalone watcher release EXE first:
    `cargo build --release --manifest-path ..\..\src-tauri\Cargo.toml`
-2. Open `R6DamageWidget/R6DamageWidget.csproj` in Visual Studio 2022 and
+2. Restore packages once (`MSBuild.exe R6DamageWidget/R6DamageWidget.csproj /t:Restore /p:Configuration=Debug /p:Platform=x64`).
+3. Open `R6DamageWidget/R6DamageWidget.csproj` in Visual Studio 2022 and
    deploy it with platform **x64**, or build it with MSBuild.
-3. To build the single-file setup EXE, run
-   `installer/build-installer.ps1 -Version <version> -CertThumbprint <thumbprint>`.
+4. To build the single-file setup EXE, run
+   `installer/build-installer.ps1 -Version <version> -Release <tag> -CertThumbprint <thumbprint>`.
    The script needs a matching certificate in `Cert:\CurrentUser\My`. See the
    root README for how to create a test certificate and build the installer.
 

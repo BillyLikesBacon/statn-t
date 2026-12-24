@@ -11,7 +11,7 @@
   <Identity
     Name="R6Overlay.DamageWidget"
     Publisher="CN=R6OverlayDev"
-    Version="1.0.0.14"
+    Version="1.0.0.15"
     ProcessorArchitecture="x64" />
 
   <mp:PhoneIdentity PhoneProductId="5b8ef9a5-9f8d-4d76-a8b6-4d7d8f84c001" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
