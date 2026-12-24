@@ -1,0 +1,22 @@
+# Build outputs
+/target/
+/src-tauri/target/
+/src-tauri/gen/
+/gamebar-widget/R6DamageWidget/bin/
+/gamebar-widget/R6DamageWidget/obj/
+/gamebar-widget/R6DamageWidget/AppPackages/
+/gamebar-widget/R6DamageWidget/Watcher/*.exe
+/gamebar-widget/installer/build/
+/gamebar-widget/installer/dist/
+/node_modules/
+
+# Local tools and secrets
+.freebuff/
+*.pfx
+*.p12
+*.key
+*.snk
+*.tmp
+*.log
+.env
+.env.*

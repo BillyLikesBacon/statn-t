@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark" class="theme-overlay">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Damage Report — Stats'nt replica</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main id="app" class="damage-report-window" aria-label="Damage Report">
+      <header class="report-header">
+        <div class="header-top" data-tauri-drag-region>
+          <h1>Damage Report <span class="header-sample">INITIALIZING</span></h1>
+          <div class="header-actions" data-tauri-no-drag>
+            <button class="load-replay" type="button" aria-label="Load replay" title="Load replay">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7m-2.5-2.5L8 9.5l2.5-2.5M3 11v2h10v-2"/></svg>
+            </button>
+            <div class="round-menu">
+            <button class="round-toggle" type="button" aria-expanded="false">
+              <span class="round-label">Round —</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
+            </button>
+            <div class="round-options" hidden></div>
+            </div>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="Damage report tabs">
+          <button type="button" class="tab active" data-tab="you">YOUR FIGHTS</button>
+          <button type="button" class="tab" data-tab="lobby">WHOLE LOBBY</button>
+          <button type="button" class="tab" data-tab="round">ROUND</button>
+        </nav>
+      </header>
+      <section id="report-content" class="report-content" aria-live="polite"></section>
+      <footer class="report-footer">
+        <div class="footer-hint" id="footer-hint"></div>
+        <div class="footer-bottom">
+          <span class="show-hide"><span>Show/Hide:</span><kbd>ALT</kbd><kbd>N</kbd></span>
+          <span class="interact"><span>Interact:</span><span class="mouse-icon" aria-hidden="true"></span></span>
+          <span class="branding">          <svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 12.7 3.1 9.5 10.6 2l3.4 3.4-7.5 7.5L3.3 14 2 12.7Zm2.2-2.1-.6 1.8 1.8-.6 6.7-6.7-1.2-1.2-6.7 6.7Z"/></svg> STATS'NT</span>
+        </div>
+      </footer>
+    </main>
+    <script src="./siege/game-asset-map.js"></script>
+    <script src="./app.js"></script>
+    <script src="./bridge.js"></script>
+  </body>
+</html>

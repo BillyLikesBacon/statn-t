@@ -1,0 +1,5 @@
+# Default configuration for R6 Replay Processor
+exporter_path = "recexport.exe"
+default_output_dir = "processed_output"
+generate_images = true
+use_database = true

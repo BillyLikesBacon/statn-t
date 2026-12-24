@@ -1,0 +1,35 @@
+[package]
+name = "r6-processor"
+version = "1.0.0"
+edition = "2021"
+description = "Rainbow Six Siege replay data processor built around recexport.exe"
+
+[[bin]]
+name = "r6-processor"
+path = "src/main.rs"
+
+[[bin]]
+name = "r6-overlay"
+path = "src/bin/r6_overlay.rs"
+
+[dependencies]
+anyhow = "1.0"
+calamine = "0.40"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive"] }
+ctrlc = "3.4"
+csv = "1.3"
+eframe = "0.29"
+env_logger = "0.11"
+image = "0.25"
+log = "0.4"
+notify = "6.1"
+rayon = "1.10"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2.0"
+toml = "0.8"
+walkdir = "2.5"
+zip = "2.2"
