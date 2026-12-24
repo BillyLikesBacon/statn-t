@@ -6,6 +6,11 @@ tray app built with Tauri 2 and Rust.
 The overlay watches new `.rec` replay files, runs `recexport.exe`, and shows a
 round-by-round damage report inside Game Bar.
 
+<img width="375" height="358" alt="01-your-fights" src="https://github.com/user-attachments/assets/f7aa2566-2b85-4e63-910e-77288a24ad89" />
+<img width="375" height="622" alt="02-whole-lobby" src="https://github.com/user-attachments/assets/bc722a08-52de-47a1-8d73-359122b652b6" />
+<img width="375" height="615" alt="03-round" src="https://github.com/user-attachments/assets/a032e05b-1ff1-462d-ba13-4195febc11f6" />
+<img width="375" height="760" alt="04-fight-breakdown" src="https://github.com/user-attachments/assets/6241f0bd-9bd7-422d-9b77-c4b007153581" />
+
 ## Install (Windows)
 
 1. Download `Statsnt_win64_installer_v1.0.0.exe` from the **Releases** page on GitHub.
